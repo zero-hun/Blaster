@@ -12,7 +12,7 @@ jobs:
 
       - name: Cari dan buka zip
         run: |
-          f=$(ls -t $(find . -iname "cyber-blaster*.zip") | head -n1)
+          f=$(find . -iname "cyber-blaster*.zip" -printf '%T@ %p\n' | sort -n | tail -n1 | cut -d' ' -f2-)
           echo "Zip ditemukan: $f"
           unzip -q -o "$f"
 
